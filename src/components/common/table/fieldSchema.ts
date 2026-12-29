@@ -21,13 +21,13 @@ export type HiddenValue = boolean | ((model: Record<string, unknown>) => boolean
 /** visible 与 hidden 等价，visible: false 即隐藏 */
 export type VisibleValue = HiddenValue
 
-/** @deprecated 使用 FieldComponentName；含中性名与遗留 N* */
+/** @deprecated 使用 FieldComponentName；含中性名与遗留 N 前缀组件 */
 export type NaiveComponentName = FieldComponentName
 
 export type { FieldComponentName, NeutralFieldComponentName }
 export { resolveFieldComponentName }
 
-/** 表单值为数组的组件（无显式 defaultValue 时使用 []；含中性名与遗留 N*） */
+/** 表单值为数组的组件（无显式 defaultValue 时使用 []；含中性名与遗留 N 前缀组件） */
 export const ARRAY_VALUE_COMPONENTS = new Set<string>([
   'DynamicInput',
   'DynamicTags',

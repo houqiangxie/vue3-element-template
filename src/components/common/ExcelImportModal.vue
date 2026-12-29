@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { CloudUploadOutline, DownloadOutline } from '@vicons/ionicons5'
 import {
   ElAlert,

@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 /**
  * file-viewer 体积较大：仅在弹窗打开且需要渲染时再动态加载
  */

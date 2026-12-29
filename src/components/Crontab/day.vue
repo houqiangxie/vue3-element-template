@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <el-radio-group v-model="radioValue" class="cron-radio-group">
     <div class="cron-option">
       <el-radio :value="1">日，允许的通配符[, - * ? / L W]</el-radio>

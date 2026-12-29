@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="server-monitor">
     <div class="server-monitor__toolbar">
       <el-button type="primary" :loading="loading" @click="loadServer">

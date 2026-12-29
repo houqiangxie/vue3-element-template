@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <el-drawer
     v-model="isDrawer"
     :title="t('layout.projectConfig', '项目配置')"

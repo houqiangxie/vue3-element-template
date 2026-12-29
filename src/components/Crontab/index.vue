@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div>
     <el-tabs type="card" animated>
       <el-tab-pane v-if="shouldHide('second')" name="second" tab="秒">

@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import type { CSSProperties } from 'vue'
 import type { SetOptionOpts } from 'echarts/core'
 import { ElEmpty as NEmpty } from 'element-plus'

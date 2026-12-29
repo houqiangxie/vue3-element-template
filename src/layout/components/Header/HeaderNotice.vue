@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { BellOutlined } from '@vicons/antd'
 import { ElBadge, ElEmpty, ElIcon, ElPopover, ElTag } from 'element-plus'
 import { listNotice } from '@/api/system/notice'

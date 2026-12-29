@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { SearchOutlined } from '@vicons/antd'
 import { ElEmpty as NEmpty, ElIcon as NIcon, ElInput as NInput } from 'element-plus'
 import CommonModal from '@/components/common/modal/CommonModal.vue'

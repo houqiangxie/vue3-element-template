@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="cron-input">
     <el-input
       v-model="value"

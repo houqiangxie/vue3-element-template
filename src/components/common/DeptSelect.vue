@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { SearchOutline } from '@vicons/ionicons5'
 import { ElIcon, ElInput, ElTree, ElTreeSelect } from 'element-plus'
 import { deptToTreeSelectData, listDept } from '@/api/system/dept'

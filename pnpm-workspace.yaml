@@ -1,0 +1,14 @@
+packages:
+  - '.'
+
+allowBuilds:
+  electron: true
+  electron-winstaller: true
+  '@parcel/watcher': false
+  protobufjs: false
+  es5-ext: false
+
+# pnpm v11：overrides 须写在此处（package.json#pnpm 已失效）
+overrides:
+  js-yaml: '>=4.3.1'
+  postcss: '>=8.5.23'

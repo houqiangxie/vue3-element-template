@@ -208,14 +208,14 @@ cp .env.example .env.dev.local
 
 面包屑可用 `<meta name="iframe-breadcrumb" content="首页,列表,详情">` 或 `data-iframe-breadcrumb`；也可用 `window.__iframeBridge.postBreadcrumb([...])`。
 
-手写消息时 `source` 必须为 `vue3-template-iframe`：
+手写消息时 `source` 必须为 `iframe-bridge`：
 
 ```js
 // 子 → 主
-parent.postMessage({ source: 'vue3-template-iframe', type: 'route-change', path: location.pathname }, '*')
-parent.postMessage({ source: 'vue3-template-iframe', type: 'breadcrumb', data: ['首页', '详情'] }, '*')
-parent.postMessage({ source: 'vue3-template-iframe', type: 'iframe-resize', height: document.body.scrollHeight }, '*')
-parent.postMessage({ source: 'vue3-template-iframe', type: 'ready' }, '*')
+parent.postMessage({ source: 'iframe-bridge', type: 'route-change', path: location.pathname }, '*')
+parent.postMessage({ source: 'iframe-bridge', type: 'breadcrumb', data: ['首页', '详情'] }, '*')
+parent.postMessage({ source: 'iframe-bridge', type: 'iframe-resize', height: document.body.scrollHeight }, '*')
+parent.postMessage({ source: 'iframe-bridge', type: 'ready' }, '*')
 
 // 主 → 子（子侧监听）
 // { type: 'navigate', path } | { type: 'auth-token', token } | { type: 'ping' }

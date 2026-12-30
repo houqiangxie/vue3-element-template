@@ -19,7 +19,7 @@
   if (typeof window === 'undefined' || window.parent === window)
     return
 
-  var SOURCE = 'vue3-template-iframe'
+  var SOURCE = 'iframe-bridge'
   var FLAG = '__IFRAME_BRIDGE_INSTALLED__'
   var KIND = '__IFRAME_BRIDGE_KIND__'
   if (window[FLAG])

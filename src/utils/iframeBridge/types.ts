@@ -1,5 +1,5 @@
 /** postMessage 协议标识，避免与第三方消息混淆 */
-export const IFRAME_BRIDGE_SOURCE = 'vue3-template-iframe' as const
+export const IFRAME_BRIDGE_SOURCE = 'iframe-bridge' as const
 
 /** 全局安装标记：Vue 桥与 script 桥互斥，避免同源双装 */
 export const IFRAME_BRIDGE_INSTALLED_KEY = '__IFRAME_BRIDGE_INSTALLED__' as const

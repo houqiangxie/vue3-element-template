@@ -1,12 +1,13 @@
+<!--
+ * 明细表 / 子表单（CommonForm 注册为 FormTable）
+ * 值：对象数组；每行 CommonForm，pathKey 拼校验 path（如 items[0].name）。
+ * 行 schema：fields / children（设计器）或 bind.fields。
+ -->
 <script setup lang="ts">
 import type { UnifiedFieldConfig } from '@/components/common/table/fieldSchema'
 import CommonForm from '@/components/common/CommonForm.vue'
 import DynamicInput from '@/components/common/DynamicInput.vue'
 
-/**
- * 明细表 / 子表单：值为对象数组，每行用 CommonForm 渲染。
- * 需放在父级 Form 内，通过 pathKey 拼接校验 path（如 items[0].name）。
- */
 const props = withDefaults(defineProps<{
   modelValue?: Record<string, unknown>[] | null
   /** @deprecated 兼容旧绑定，优先 modelValue */

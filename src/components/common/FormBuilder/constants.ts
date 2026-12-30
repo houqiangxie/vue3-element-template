@@ -1,3 +1,7 @@
+/**
+ * FormBuilder 常量：草稿存储键、历史上限、组件面板、属性面板选项列表
+ * 新增控件时同步 paletteGroups + 属性面板 option 集合。
+ */
 import type { FieldOption } from '@/components/common/table/fieldSchema'
 import type { PaletteGroup } from './types'
 
@@ -34,6 +38,7 @@ export const DEFAULT_TREE_OPTIONS = [
   },
 ]
 
+/** 左侧组件面板分组；defaults 会 merge 进新建 BuilderField */
 export const paletteGroups: PaletteGroup[] = [
   {
     name: '基础输入',

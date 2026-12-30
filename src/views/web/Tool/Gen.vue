@@ -197,8 +197,11 @@ defineOptions({ name: 'Tool-Gen' })
 const { hasPermission } = usePermission()
 const { confirmDanger, confirmBatchDelete, message } = useConfirm()
 const { download, downloading } = useDownload()
-
 const checkedIds = ref<Array<string | number>>([])
+function clearChecked() {
+  checkedIds.value = []
+}
+
 const importVisible = ref(false)
 const editVisible = ref(false)
 const previewVisible = ref(false)
@@ -313,9 +316,7 @@ const {
 } = usePageList({
   fetcher: async q => toPageResult(await listGenTable(q)),
   defaults: extractSearchDefaults(genFields),
-  onFetched: () => {
-    checkedIds.value = []
-  },
+  onFetched: clearChecked,
 })
 
 const {
@@ -415,54 +416,54 @@ const tableFields = computed(() => [
     table: {
       width: 320,
       fixed: 'right' as const,
-      actions: () => [
+      actions: defineTableActions<GenTable>([
         {
           key: 'preview',
           label: '预览',
           type: 'info' as const,
           permission: 'tool:gen:preview',
-          onClick: (r: Record<string, unknown>) => handlePreview(r as unknown as GenTable),
+          onClick: r => handlePreview(r),
         },
         {
           key: 'edit',
           label: '编辑',
           type: 'primary' as const,
           permission: 'tool:gen:edit',
-          onClick: (r: Record<string, unknown>) => handleEdit(r as unknown as GenTable),
+          onClick: r => handleEdit(r),
         },
         {
           key: 'gen',
           label: '生成',
           type: 'success' as const,
           permission: 'tool:gen:code',
-          onClick: (r: Record<string, unknown>) => handleGen(r as unknown as GenTable),
+          onClick: r => handleGen(r),
         },
         {
           key: 'sync',
           label: '同步',
           type: 'warning' as const,
           permission: 'tool:gen:edit',
-          onClick: (r: Record<string, unknown>) => handleSync(r as unknown as GenTable),
+          onClick: r => handleSync(r),
         },
         {
           key: 'delete',
           label: '删除',
           type: 'error' as const,
           permission: 'tool:gen:remove',
-          onClick: (r: Record<string, unknown>) => {
-            const row = r as unknown as GenTable
+          onClick: (r) => {
             confirmDanger({
               title: '确认删除',
-              content: `是否确认删除表「${row.tableName}」？`,
+              content: `是否确认删除表「${r.tableName}」？`,
               successMessage: '删除成功',
               action: async () => {
-                await deleteGenTable([row.tableId])
+                await deleteGenTable([r.tableId])
+                clearChecked()
                 await fetchList()
               },
             })
           },
         },
-      ],
+      ]),
     },
   },
 ])
@@ -587,7 +588,10 @@ function handleBatchDelete() {
     count: checkedIds.value.length,
     label: '生成表',
     action: () => deleteGenTable(checkedIds.value as number[]),
-    onDone: fetchList,
+    onDone: async () => {
+      clearChecked()
+      await fetchList()
+    },
   })
 }
 </script>
